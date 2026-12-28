@@ -859,9 +859,9 @@
             <p>Saya membuat lapisan deteksi berisi halaman dan kredensial umpan, kolom form tersembunyi untuk menjaring bot, pemblokiran IP, serta pencatatan kejadian keamanan yang diteruskan ke SIEM.</p>
             <p>Coba simulasinya. Ini hanya berjalan di browser Anda, bukan server sungguhan.</p>
             <div style="display:flex; flex-wrap:wrap; gap:10px; margin:12px 0;">
-              <button type="button" class="form-btn" style="width:auto" data-hp="Membuka /.env|Umpan tersentuh: file konfigurasi palsu disajikan">Buka /.env</button>
-              <button type="button" class="form-btn" style="width:auto" data-hp="Membuka /wp-login.php|Umpan tersentuh: form login palsu ditampilkan">Buka /wp-login.php</button>
-              <button type="button" class="form-btn" style="width:auto" data-hp="Bot mengisi kolom tersembunyi|Kiriman form ditandai sebagai bot">Kirim form sebagai bot</button>
+              <button type="button" class="form-btn" style="width:auto; text-transform:none" data-hp="Membuka /.env|Umpan tersentuh: file konfigurasi palsu disajikan">Buka /.env</button>
+              <button type="button" class="form-btn" style="width:auto; text-transform:none" data-hp="Membuka /wp-login.php|Umpan tersentuh: form login palsu ditampilkan">Buka /wp-login.php</button>
+              <button type="button" class="form-btn" style="width:auto; text-transform:none" data-hp="Bot mengisi kolom tersembunyi|Kiriman form ditandai sebagai bot">Kirim form sebagai bot</button>
             </div>
             <pre id="hp-log" aria-live="polite" style="white-space:pre-wrap; color:var(--light-gray); background:var(--smoky-black); padding:15px; border-radius:12px;">Log simulasi masih kosong.</pre>
           </section>
@@ -883,9 +883,19 @@
             <ul class="service-list">
               <li class="service-item">
                 <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Audit Keamanan php_mvc</h4>
+                  <h4 class="h4 service-item-title" style="text-transform:none">Audit Keamanan php_mvc</h4>
                   <p class="service-item-text">Rencana: menguji SQL Injection, XSS, dan CSRF di proyek sendiri lalu memperbaikinya.</p>
                   <p class="service-item-text">Tools: Burp Suite, PHP. Status: segera hadir.</p>
+                  <details class="service-item-text" style="margin-top:10px">
+                    <summary style="cursor:pointer; color:var(--orange-yellow-crayola)">Lihat contoh (ilustrasi, bukan hasil uji)</summary>
+                    <p>SQL Injection, sebelum dan sesudah diperbaiki:</p>
+                    <pre style="white-space:pre-wrap; margin:8px 0; font-size:12px">// Rentan: input digabung ke query
+$db->query("SELECT * FROM users WHERE id = $id");
+
+// Aman: prepared statement
+$q = $db->prepare("SELECT * FROM users WHERE id = ?");
+$q->execute([$id]);</pre>
+                  </details>
                 </div>
               </li>
 
@@ -894,6 +904,10 @@
                   <h4 class="h4 service-item-title">Write-up TryHackMe</h4>
                   <p class="service-item-text">Rencana: jalur Jr Penetration Tester, mencakup recon, eksploitasi, dan pelaporan.</p>
                   <p class="service-item-text">Tools: Nmap, Metasploit. Status: segera hadir.</p>
+                  <details class="service-item-text" style="margin-top:10px">
+                    <summary style="cursor:pointer; color:var(--orange-yellow-crayola)">Lihat contoh (ilustrasi, bukan hasil uji)</summary>
+                    <p>Alur latihan: 1) Recon dengan Nmap untuk mencari port dan layanan. 2) Analisis versi dan celah. 3) Eksploitasi di mesin lab. 4) Catat bukti dan cara mencegahnya.</p>
+                  </details>
                 </div>
               </li>
 
@@ -902,6 +916,10 @@
                   <h4 class="h4 service-item-title">Contoh Laporan Pentest</h4>
                   <p class="service-item-text">Rencana: laporan simulasi berisi ringkasan eksekutif, risiko, bukti, dan rekomendasi.</p>
                   <p class="service-item-text">Tools: Reporting. Status: segera hadir.</p>
+                  <details class="service-item-text" style="margin-top:10px">
+                    <summary style="cursor:pointer; color:var(--orange-yellow-crayola)">Lihat contoh (ilustrasi, bukan hasil uji)</summary>
+                    <p>Temuan (fiktif): SQL Injection pada form pencarian.<br>Risiko: Tinggi.<br>Dampak: data pengguna dapat terbaca.<br>Bukti: respons berubah saat input dimanipulasi di lab.<br>Rekomendasi: prepared statement dan validasi input.</p>
+                  </details>
                 </div>
               </li>
 
