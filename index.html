@@ -854,6 +854,31 @@
             <p>Web developer yang mendalami keamanan aplikasi web. Semua pengujian dilakukan di lab legal atau proyek milik sendiri.</p>
           </section>
 
+          <section class="about-text">
+            <h3 class="h3 service-title">Honeypot pada aplikasi Laravel</h3>
+            <p>Saya membuat lapisan deteksi berisi halaman dan kredensial umpan, kolom form tersembunyi untuk menjaring bot, pemblokiran IP, serta pencatatan kejadian keamanan yang diteruskan ke SIEM.</p>
+            <p>Coba simulasinya. Ini hanya berjalan di browser Anda, bukan server sungguhan.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin:12px 0;">
+              <button type="button" class="form-btn" style="width:auto" data-hp="Membuka /.env|Umpan tersentuh: file konfigurasi palsu disajikan">Buka /.env</button>
+              <button type="button" class="form-btn" style="width:auto" data-hp="Membuka /wp-login.php|Umpan tersentuh: form login palsu ditampilkan">Buka /wp-login.php</button>
+              <button type="button" class="form-btn" style="width:auto" data-hp="Bot mengisi kolom tersembunyi|Kiriman form ditandai sebagai bot">Kirim form sebagai bot</button>
+            </div>
+            <pre id="hp-log" aria-live="polite" style="white-space:pre-wrap; color:var(--light-gray); background:var(--smoky-black); padding:15px; border-radius:12px;">Log simulasi masih kosong.</pre>
+          </section>
+
+          <script>
+            (function () {
+              var log = document.getElementById('hp-log'), baris = [];
+              document.querySelectorAll('[data-hp]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                  var d = b.dataset.hp.split('|');
+                  baris.unshift('[' + new Date().toLocaleTimeString('id-ID') + '] SIMULASI  ' + d[0] + '\n  -> ' + d[1]);
+                  log.textContent = baris.slice(0, 6).join('\n');
+                });
+              });
+            })();
+          </script>
+
           <section class="service">
             <ul class="service-list">
               <li class="service-item">
